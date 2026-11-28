@@ -4,7 +4,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import {  Upload } from '@element-plus/icons-vue'
 import { useCourses } from './composables.js'
-const { courses,loadCourses,addFile,deletefile } = useCourses()
+const { courses,loadCourses,addFile,deletefile,deletecourse } = useCourses()
 const route = useRoute()
 const selectedFiles = ref([])
 const handlecheck = (selection) =>{
@@ -15,7 +15,6 @@ const deleteFile = async (rows)=>{
     await deletefile(row.name,row.address)
   }
 }
-
 // 获取当前课程
 const currentCourse = computed(() =>
   courses.value.find(
@@ -70,8 +69,17 @@ const openpath = async (row) => {
 }
 </script>
 <template>
-    <div>课程名：{{ name }}</div>
-    <div>这里是课程详情</div>
+<div class="course-header">
+  <div class="class">{{ name }}</div>
+      <el-dropdown placement="top-start">
+      <el-button class="set-btn"> <img class="set" src="../assets/设置.png" alt="设置"> </el-button>
+      <template #dropdown>
+        <el-dropdown-menu>
+          <el-dropdown-item @click="deletecourse(currentCourse?.id)">删除课程</el-dropdown-item>
+        </el-dropdown-menu>
+      </template>
+    </el-dropdown>
+</div>
     <el-button type="primary" @click = "openFile">
       Upload<el-icon class="el-icon--right"><Upload /></el-icon>
     </el-button>

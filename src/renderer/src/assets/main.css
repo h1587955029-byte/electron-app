@@ -97,3 +97,43 @@ body {
 .upload {
   display: block;
 }
+
+.course-header {
+  display: flex;
+  align-items: center;
+  /* 图标和文字垂直居中对齐 */
+  gap: 8px;
+  /* 图标与文字间距，比 margin 好控 */
+  margin: 10px;
+}
+
+.class {
+  font-size: 25px;
+  /* 删掉原来的 display: block 和 margin: 10px */
+}
+
+.set {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  object-fit: contain;
+  /* 顺手修 212×200 被压成正方形的轻微变形 */
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.set:hover {
+  opacity: 0.45;
+  /* 0.6 轻微、0.35 很明显，按感觉调 */
+}
+
+/* 设置按钮：去掉内边距和固定高度，让按钮贴合图片大小
+   必须写成 .el-button.set-btn（两层选择器），否则优先级和 element-plus 的
+   .el-button 相同，而 element-plus 的 CSS 在 main.css 之后引入，会把它覆盖掉 */
+.el-button.set-btn {
+  padding: 0;
+  height: auto;
+  min-height: 0;
+}
+
+.Set {}

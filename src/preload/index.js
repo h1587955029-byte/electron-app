@@ -21,8 +21,8 @@ contextBridge.exposeInMainWorld('Electron', {
     list:() => ipcRenderer.invoke('courses:list'),
     listfiles:() =>ipcRenderer.invoke('courses:listfiles'),
     add: (label) => ipcRenderer.invoke('courses:add', label),
-    addFile:(courseId,filename,filepath)=> ipcRenderer.invoke('courses:add-files',courseId,filename,filepath)
-    
+    addFile:(courseId,filename,filepath)=> ipcRenderer.invoke('courses:add-files',courseId,filename,filepath),
+    deletecourse:(courseId)=> ipcRenderer.invoke('courses:delete',courseId)
   },
     files: {
     select: () => ipcRenderer.invoke('files:select'),

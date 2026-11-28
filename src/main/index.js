@@ -108,6 +108,14 @@ ipcMain.handle('courses:add-files', (_event, courseId, filename, filepath) => {
     store.set('courses', nextCourses)
     return course.files
 })
+ipcMain.handle('courses:delete', (_event, courseId) => {
+  const courses = readCourses()
+  const index = courses.findIndex((course) => String(course.id) === String(courseId))
+  if (index === -1) return false
+  courses.splice(index, 1)
+  store.set('courses', courses)
+  return true
+})
   ipcMain.handle('files:select', async () => {
   const result = await dialog.showOpenDialog({
     properties: ['openFile', 'multiSelections'],
@@ -163,6 +171,7 @@ ipcMain.handle('files:delete', (_event, filename, filepath) => {
     store.set('courses', courses)
     return true
 })
+
 
   createWindow()
 

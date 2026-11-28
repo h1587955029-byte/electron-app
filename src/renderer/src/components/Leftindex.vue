@@ -2,7 +2,9 @@
 import { Bottom, Key } from '@element-plus/icons-vue'
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import { useCourses } from './composables.js'
 
+const { deletecourse } = useCourses()
 const activeNames = ref(['1'])
 const handleChange = (val) => {
   console.log(val)

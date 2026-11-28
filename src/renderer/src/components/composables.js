@@ -35,13 +35,18 @@ export function useCourses() {
     await window.Electron.files.deletefile(filename,filepath)
     await loadCourses()
   }
-
+  //删除课程
+  const deletecourse = async(courseId)=>{
+    await window.Electron.courses.deletecourse(courseId)
+    await loadCourses()
+  }
   return {
     courses,
     loadCourses,
     addCourses,
     addFile,
-    deletefile
+    deletefile,
+    deletecourse
   }
 }
 
