@@ -1,0 +1,99 @@
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #ffffff;
+  color: #000000;
+  font-family: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/*顶部选栏*/
+.topbar {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding-left: 12px;
+  background-color: #c3f0ff5f;
+  border-bottom: 1px solid #14aadc;
+}
+
+/* 左右布局 */
+.layout {
+  display: flex;
+  height: 100%;
+}
+
+.content {
+  flex: 1;
+  padding: 0px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 侧边栏 */
+.sidebar {
+  width: 80px;
+  height: 100%;
+  padding: 10px 5px;
+  background: #c3f0ff5f;
+  border-right: 1px solid #14aadc;
+}
+
+.sidebar-item {
+  padding: 10px 0px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  color: #aaa;
+  cursor: pointer;
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+.sidebar-item:hover,
+.sidebar-item.active {
+  background: #63707a;
+  color: #fff;
+}
+
+/*侧边栏文字*/
+.words {
+  color: black;
+}
+
+/*侧边栏图标*/
+.menu-icon {
+  /* padding: 8px; */
+  display: block;
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 8px;
+}
+
+/*侧边栏添加*/
+.add {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin-left: 1050px;
+}
+
+.maincontent {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.routerpage {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+
+.upload {
+  display: block;
+}

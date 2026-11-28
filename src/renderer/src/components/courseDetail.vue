@@ -1,0 +1,73 @@
+<script setup>
+// 第 2 行
+import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import {  Upload } from '@element-plus/icons-vue'
+import { useCourses } from './composables.js'
+const { courses,loadCourses,addFile, } = useCourses()
+const route = useRoute()
+// 获取当前课程
+const currentCourse = computed(() =>
+  courses.value.find(
+    (course) => String(course.id) === String(route.params.id)
+  )
+)
+// 获取当前课程的文件
+const tableData = computed(() =>
+  (currentCourse.value?.files ?? []).map((file, index) => ({
+    date: '未知',
+    name: file.name,
+    address: file.path,
+  }))
+)
+
+const name = ref('')
+const openFile = async () => {
+
+  // 打开系统文件选择窗口
+  const file = await window.Electron.files.select()
+  const filename = file.map(file => file.name)
+  const filepath = file.map(file => file.path)
+
+  // 没有选择文件就结束
+  if (!filename || filename.length === 0) return
+
+  // 获取当前课程
+  const currentCourse = courses.value.find(
+    (course) => String(course.id) === String(route.params.id)
+  )
+
+  if (!currentCourse) return
+
+  // 将文件保存到当前课程
+  await addFile(currentCourse.id, filename,filepath)
+
+}
+watch(
+  () => route.params.id,
+  (id) => {
+    window.Electron.courses.list().then((courses) => {
+      const course = courses.find((item) => item.id === id)
+      name.value = course?.label ?? '未找到课程'
+    })
+  },
+  { immediate: true }
+)
+onMounted(loadCourses)
+//打开保存好的文件
+const openpath = async (row) => {
+  await window.Electron.files.open(row.address)
+}
+</script>
+<template>
+    <div>课程名：{{ name }}</div>
+    <div>这里是课程详情</div>
+    <el-button type="primary" @click = "openFile">
+      Upload<el-icon class="el-icon--right"><Upload /></el-icon>
+    </el-button>
+    <el-table :data="tableData" style="width: 100%" @row-click = "openpath">
+    <el-table-column prop="date" label="Date" width="180" />
+    <el-table-column prop="name" label="Name" width="180" />
+    <el-table-column prop="address" label="Address" />
+  </el-table>
+</template>
