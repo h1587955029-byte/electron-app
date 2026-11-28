@@ -145,6 +145,25 @@ ipcMain.handle('courses:add-files', (_event, courseId, filename, filepath) => {
 
     return true
 })
+ipcMain.handle('files:delete', (_event, filename, filepath) => {
+    const courses = readCourses()
+
+    courses.forEach(course => {
+        if (!course.files) return
+
+        for (let i = course.files.length - 1; i >= 0; i--) {
+            if (
+                course.files[i].name === filename &&
+                course.files[i].path === filepath
+            ) {
+                course.files.splice(i, 1)
+            }
+        }
+    })
+    store.set('courses', courses)
+    return true
+})
+
   createWindow()
 
   app.on('activate', function () {

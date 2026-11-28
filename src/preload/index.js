@@ -26,6 +26,7 @@ contextBridge.exposeInMainWorld('Electron', {
   },
     files: {
     select: () => ipcRenderer.invoke('files:select'),
-    open:(filepath)=> ipcRenderer.invoke('files:open',filepath)
+    open:(filepath)=> ipcRenderer.invoke('files:open',filepath),
+    deletefile:(filename,filepath)=>ipcRenderer.invoke('files:delete',filename,filepath)
   }
 })

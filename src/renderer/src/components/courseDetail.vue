@@ -4,8 +4,18 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import {  Upload } from '@element-plus/icons-vue'
 import { useCourses } from './composables.js'
-const { courses,loadCourses,addFile, } = useCourses()
+const { courses,loadCourses,addFile,deletefile } = useCourses()
 const route = useRoute()
+const selectedFiles = ref([])
+const handlecheck = (selection) =>{
+   selectedFiles.value = selection
+}//删除按钮触发条件
+const deleteFile = async (rows)=>{
+  for (const row of rows) {
+    await deletefile(row.name,row.address)
+  }
+}
+
 // 获取当前课程
 const currentCourse = computed(() =>
   courses.value.find(
@@ -65,9 +75,15 @@ const openpath = async (row) => {
     <el-button type="primary" @click = "openFile">
       Upload<el-icon class="el-icon--right"><Upload /></el-icon>
     </el-button>
-    <el-table :data="tableData" style="width: 100%" @row-click = "openpath">
+  <el-button 
+  v-if = "selectedFiles.length > 0"
+  type="primary" 
+  @click = "deleteFile(selectedFiles)">删除</el-button>
+  <el-table :data="tableData" style="width: 100%" @row-click = "openpath" @selection-change = "handlecheck">
+    <el-table-column type="selection" width="55" />
     <el-table-column prop="date" label="Date" width="180" />
     <el-table-column prop="name" label="Name" width="180" />
     <el-table-column prop="address" label="Address" />
   </el-table>
+ 
 </template>

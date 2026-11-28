@@ -30,12 +30,18 @@ export function useCourses() {
     // 添加完成后重新获取课程数据
     await loadCourses()
   }
+  //删除文件
+  const deletefile = async(filename,filepath)=>{
+    await window.Electron.files.deletefile(filename,filepath)
+    await loadCourses()
+  }
 
   return {
     courses,
     loadCourses,
     addCourses,
     addFile,
+    deletefile
   }
 }
 
